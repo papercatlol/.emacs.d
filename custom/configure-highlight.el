@@ -113,7 +113,9 @@
   (defun swiper-unhighlight-regexp ()
     (interactive)
     (with-ivy-window
-        (unhighlight-regexp (string-join (ivy--split ivy-text) ".*?"))))
+        (unhighlight-regexp
+         (cond (current-prefix-arg t)
+               (t (string-join (ivy--split ivy-text) ".*?"))))))
 
   (define-key swiper-map (kbd "M-h") 'swiper-highlight-regexp)
   (define-key swiper-map (kbd "M-l") 'swiper-highlight-line)
