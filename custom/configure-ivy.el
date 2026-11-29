@@ -1218,9 +1218,10 @@ exit with that candidate, otherwise insert SPACE character as usual."
 (define-key ivy-minibuffer-map (kbd "C-c w") 'ivy-minibuffer-show-toplevel)
 
 
-;;* ivy-flash
-(when (require 'ivy-flash nil t)
-  (ivy-flash-mode 1))
+;;* ivy-fast-keys
+;; (package-vc-install "https://codeberg.org/papercatlol/ivy-quick-keys")
+(when (require 'ivy-quick-keys nil t)
+  (ivy-quick-keys-mode 1))
 
 
 (provide 'configure-ivy)
