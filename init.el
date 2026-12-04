@@ -107,8 +107,6 @@
 ;;* ./custom
 ;;** local packages
 (add-to-list 'load-path (expand-file-name "custom" user-emacs-directory))
-(add-to-list 'load-path (expand-file-name "custom/ace-link/" user-emacs-directory))
-(require 'ace-link)
 (require 'compilation-to-dired)
 ;; (require 'dired+)
 
@@ -1443,15 +1441,15 @@ current entry."
 (setq tramp-copy-size-limit (* 1024 1024)) ;; 1MB
 
 ;; direct async process
-(connection-local-set-profile-variables
- 'remote-direct-async-process
- '((tramp-direct-async-process . t)))
+;;(connection-local-set-profile-variables
+;; 'remote-direct-async-process
+;; '((tramp-direct-async-process . t)))
 
-(connection-local-set-profiles
- '(:application tramp)
- 'remote-direct-async-process)
+;;(connection-local-set-profiles
+;; '(:application tramp)
+;; 'remote-direct-async-process)
 
-(setq magit-tramp-pipe-stty-settings 'pty)
+;;(setq magit-tramp-pipe-stty-settings 'pty)
 
 (with-eval-after-load 'tramp
   (with-eval-after-load 'compile
@@ -1750,6 +1748,11 @@ and it's faster to rewrite it."
   (xdg-open-file (dired-file-name-at-point)))
 
 (define-key dired-mode-map (kbd "<M-return>") 'dired-xdg-open-file)
+
+;;* dired handler for xdg-open
+(defun dired-xdg (dirname)
+  (message "dired-xdg: %s" dirname)
+  (dired (expand-file-name dirname)))
 
 ;;* shrink-whitespace
 (global-set-key (kbd "C-c SPC") 'shrink-whitespace)
@@ -3449,7 +3452,7 @@ insert (def) after current toplevel form."
 (global-set-key (kbd "H-w") 'org-store-link)
 (global-set-key (kbd "H-D") 'docker)
 (global-set-key (kbd "H-C") 'list-colors-display)
-(global-set-key (kbd "H-F") 'counsel-fonts)
+;;(global-set-key (kbd "H-F") 'counsel-fonts)
 (global-set-key (kbd "H-E") 'eww)
 (global-set-key (kbd "H-~") 'save-buffers-kill-emacs)
 (global-set-key (kbd "H-ʼ") 'save-buffers-kill-emacs)

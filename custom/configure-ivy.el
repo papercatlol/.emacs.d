@@ -1144,10 +1144,10 @@ exit with that candidate, otherwise insert SPACE character as usual."
 
 ;;** Hyper
 (global-set-key (kbd "H-i") 'counsel-info-lookup-symbol)
-(global-set-key (kbd "H-b") 'counsel-descbinds)
-(global-set-key (kbd "H-v") 'counsel-describe-variable)
-(global-set-key (kbd "H-f") 'counsel-describe-function)
-(global-set-key (kbd "H-l") 'counsel-find-library)
+(global-set-key (kbd "H-B") 'counsel-descbinds)
+(global-set-key (kbd "H-V") 'counsel-describe-variable)
+(global-set-key (kbd "H-F") 'counsel-describe-function)
+(global-set-key (kbd "H-L") 'counsel-find-library)
 (global-set-key (kbd "H-o") 'counsel-describe-symbol)
 
 ;; (global-set-key (kbd "C-h f") 'counsel-describe-function)
