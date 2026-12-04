@@ -1237,8 +1237,6 @@ prefix arg expand from all buffers."
              try-expand-line))))
     (call-interactively #'hippie-expand-completion)))
 
-(global-set-key (kbd "M-'") 'hippie-expand-completion-visible)
-
 ;;** hippie expand tempo tags
 ;; https://www.emacswiki.org/emacs/HippieExpand#h5o-10
 (require 'tempo)
@@ -2433,6 +2431,37 @@ BEG and END narrow the scope where candidates are searched."
 
 (advice-add 'avy-tree :override #'avy-tree-hardcoded)
 ;;(advice-remove 'avy-tree #'avy-tree-hardcoded)
+
+;;** avy-complete-visible-symbol
+(defun avy-complete-visible-symbol ()
+  "Use `avy' to choose from visible completions for symbol at point."
+  (interactive)
+  (let* ((beg (save-excursion
+               (skip-syntax-backward "w_")
+               (point)))
+         (end (point))
+         (text (unless (= beg (point))
+                 (list (buffer-substring-no-properties beg end))))
+         (regex (rx-to-string `(seq symbol-start ,@text)))
+         (win (selected-window)))
+    (labels ((%complete (pt)
+               (goto-char pt)
+               (skip-syntax-forward "w_")
+               (let* ((offset (if text (length (car text)) 0))
+                      (completion
+                        (buffer-substring-no-properties (+ pt offset)
+                                                        (point))))
+                 (select-window win)
+                 (goto-char end)
+                 (insert completion)))
+             (%pred ()
+               (not (<= beg (point) end))))
+     (avy-with avy-complete-visible-symbol
+       (let ((avy-action #'%complete))
+         (avy-jump regex :pred #'%pred))))))
+
+(setf (alist-get 'avy-complete-visible-symbol avy-styles-alist) 'at-full)
+(global-set-key (kbd "M-'") 'avy-complete-visible-symbol)
 
 ;;** TODO avy-action-mc
 ;;(defun avy-action-mc (pt)
